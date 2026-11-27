@@ -1,0 +1,9 @@
+{
+  "name": "tugas08-unit-tdd-u8",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:single": "node --test --test-name-pattern"
+  }
+}
