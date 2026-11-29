@@ -12,5 +12,5 @@
 
 ## Instalasi
 Proyek ini menggunakan modul bawaan Node.js sehingga tidak memerlukan instalasi paket pihak ketiga (`node_modules`). Pastikan Node.js sudah terpasang, lalu masuk ke direktori proyek:
-```bash & powershell
+bash & powershell
 cd Tugas-08-UnitTDD-C-243040011
