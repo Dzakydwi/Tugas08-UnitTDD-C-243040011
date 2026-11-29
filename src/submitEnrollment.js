@@ -1,3 +1,15 @@
+function buildScope(studentId, term) {
+  return `${studentId}:${term}`;
+}
+
+function buildDeterministicFingerprint({ studentId, classId, term }) {
+  return JSON.stringify({
+    classId: String(classId),
+    studentId: String(studentId),
+    term: String(term),
+  });
+}
+
 export function submitEnrollment(payload, ports) {
   const { studentId, classId, term, idempotencyKey } = payload ?? {};
 
@@ -9,12 +21,8 @@ export function submitEnrollment(payload, ports) {
     return { code: 'INVALID_KEY' };
   }
 
-  const scope = `${studentId}:${term}`;
-  const fingerprint = JSON.stringify({
-    classId: String(classId),
-    studentId: String(studentId),
-    term: String(term),
-  });
+  const scope = buildScope(studentId, term);
+  const fingerprint = buildDeterministicFingerprint({ studentId, classId, term });
 
   const token = ports.idempotency.reserve(scope, idempotencyKey, fingerprint);
   const reservation = ports.seat.tryReserve(classId);
